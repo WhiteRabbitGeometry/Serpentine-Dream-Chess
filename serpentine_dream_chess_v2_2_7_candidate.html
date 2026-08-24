@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<title>Serpentine Dream Chess</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#111;--panel:#1c1c1c;--line:#555;--mirror:#e8ddc7;--serp:#292929;--pieceWhite:auto;--pieceBlack:auto;
+  --purple:#8060c0;--gold:#ffd45a;--green:#69b34c;--red:#d34d4d;--muted:#aaa;
+  --blue:#14a6ff
+}
+body{margin:0;background:var(--bg);color:#eee;font-family:Arial,Helvetica,sans-serif;display:flex;flex-direction:column;align-items:center}
+header{text-align:center;padding:10px 8px 0}
+h1{margin:0 0 3px}.byline{color:#aaa}.version{font-size:11px;color:#777;margin-top:3px}
+#shell{width:min(1240px,100%);padding:8px;position:relative;--boardSize:min(78vw,720px)}
+#game{display:grid;grid-template-columns:max-content 26px minmax(220px,360px);column-gap:0;row-gap:5px;align-items:start;justify-content:center}
+#boardWrap{display:flex;justify-content:flex-end;min-width:0;position:relative}
+.rankLabels{width:22px;display:grid;grid-template-rows:repeat(8,1fr);align-items:center;justify-items:center;color:#999;font-size:11px;font-weight:700;padding-bottom:22px}
+#boardColumn{width:var(--boardSize);min-width:0;position:relative}
+.fileLabels{height:22px;display:grid;grid-template-columns:repeat(8,1fr);align-items:center;justify-items:center;color:#999;font-size:11px;font-weight:700}
+#board{width:100%;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border:4px solid #777;background:#111;position:relative}
+.square{position:relative;display:flex;justify-content:center;align-items:center;font-size:clamp(28px,6.9vw,66px);cursor:pointer;user-select:none;overflow:hidden}
+.mirror{background:var(--mirror);color:#000}.serpentine{background:var(--serp);color:#fff}
+.center{box-shadow:inset 0 0 0 4px var(--purple)}
+.paradigm .center{filter:brightness(1.08)}
+.selected{box-shadow:inset 0 0 0 5px var(--gold)!important}
+.movable::before{content:"";position:absolute;left:5%;bottom:5%;width:9%;height:9%;border-radius:50%;background:var(--blue);opacity:.65;z-index:1}
+.legal::after{content:"";position:absolute;width:22%;height:22%;border-radius:50%;background:var(--green);opacity:.9;z-index:1}
+.capture::after{content:"";position:absolute;width:70%;height:70%;border-radius:50%;border:5px solid var(--red);z-index:1}
+.piece{position:relative;z-index:2;line-height:1}
+.naturalBadge{position:absolute;right:3px;top:3px;z-index:3;background:#000;color:#fff;border:1px solid #999;border-radius:10px;padding:2px 5px;font-size:10px}
+.kingAffect{position:absolute;z-index:8;font-size:clamp(10px,2vw,18px);font-weight:900;letter-spacing:.12em;text-shadow:0 1px 4px #000;pointer-events:none;animation:fadeAffect 1.65s ease-out forwards}
+.kingAffect.hope{color:#d6ff90}.kingAffect.fear{color:#ff9d9d}.kingAffect.persist{color:#ddd}
+@keyframes fadeAffect{0%{opacity:0;transform:translate(-50%,-25%) scale(.85)}18%{opacity:1}70%{opacity:.8}100%{opacity:0;transform:translate(-50%,-75%) scale(1.05)}}
+#boardOverlay{position:absolute;inset:0 0 22px 22px;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:9;text-align:center;font-weight:1000;letter-spacing:.04em;text-shadow:0 2px 12px #000}
+#boardOverlay.transient{font-size:clamp(24px,5vw,58px);animation:overlayFade 2.1s ease-out forwards}
+#boardOverlay.terminal{font-size:clamp(28px,6vw,72px);background:rgba(0,0,0,.12)}
+@keyframes overlayFade{0%{opacity:0;transform:scale(.9)}15%{opacity:1}72%{opacity:.9}100%{opacity:0;transform:scale(1.04)}}
+
+#timerRail{height:var(--boardSize);position:sticky;top:8px;margin:0;min-width:26px}
+#timerRail::before{content:"";position:absolute;left:9px;right:9px;top:30px;bottom:30px;border:1px solid #555;border-radius:4px;background:linear-gradient(#f4f4f4 0%,#888 50%,#161616 100%)}
+.playerAnchor{position:absolute;left:50%;transform:translateX(-50%);z-index:4;background:transparent;border:0;padding:0;line-height:1;font-size:26px;min-width:0;width:28px;height:28px;display:flex;align-items:center;justify-content:center}
+#topAnchor{top:0}#bottomAnchor{bottom:0}
+.playerAnchor.whitePlayer{color:#fff;text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000,0 2px 4px #000}
+.playerAnchor.blackPlayer{color:#000;text-shadow:-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,1px 1px 0 #fff,0 1px 3px #fff}
+#timerDot{position:absolute;left:50%;width:11px;height:11px;background:var(--blue);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 7px rgba(20,166,255,.9);top:50%;z-index:3}
+
+#rightSide{display:grid;grid-template-columns:1fr;min-width:0}
+#topControls{display:flex;gap:5px;flex-wrap:wrap;align-items:center;justify-content:center;margin:0 0 6px 22px;width:var(--boardSize)}
+#panelToggle{min-width:38px}.bonusTop{display:flex;align-items:center;gap:5px;border:1px solid #555;border-radius:5px;padding:5px 7px;background:#222;font-size:12px;white-space:nowrap}
+#panel{background:var(--panel);padding:10px;border-radius:9px;position:sticky;top:8px;max-height:96vh;overflow:auto;transition:max-width .2s,opacity .2s,padding .2s}
+#rightSide.collapsed #panel{display:none}
+.panel{border:1px solid #444;border-radius:8px;padding:9px;margin:7px 0}
+.status{font-size:17px;font-weight:700}.controls{display:flex;gap:5px;flex-wrap:wrap}
+button,select,input{background:#333;color:#fff;border:1px solid #666;border-radius:5px;padding:7px 9px}
+button{cursor:pointer}button:hover{background:#444}
+.small{font-size:12px;color:var(--muted);line-height:1.35}
+
+#palettePicker{display:flex;gap:7px;align-items:center;justify-content:flex-start;margin:0 0 8px}
+.paletteSwatch{width:38px;height:38px;padding:0;border:2px solid #666;border-radius:5px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.paletteSwatch span{display:block;width:100%;height:100%}
+.paletteSwatch.active{outline:2px solid var(--gold);outline-offset:2px}
+.paletteSwatch.classic span:nth-child(1),.paletteSwatch.classic span:nth-child(4){background:#e8ddc7}
+.paletteSwatch.classic span:nth-child(2),.paletteSwatch.classic span:nth-child(3){background:#292929}
+.paletteSwatch.bluered span:nth-child(1),.paletteSwatch.bluered span:nth-child(4){background:#3f6fb5}
+.paletteSwatch.bluered span:nth-child(2),.paletteSwatch.bluered span:nth-child(3){background:#b44747}
+.paletteSwatch.yellowgreen span:nth-child(1),.paletteSwatch.yellowgreen span:nth-child(4){background:#e4c95f}
+.paletteSwatch.yellowgreen span:nth-child(2),.paletteSwatch.yellowgreen span:nth-child(3){background:#4f7a45}
+.paletteSwatch.pinkpurple span:nth-child(1),.paletteSwatch.pinkpurple span:nth-child(4){background:#d99abb}
+.paletteSwatch.pinkpurple span:nth-child(2),.paletteSwatch.pinkpurple span:nth-child(3){background:#6c4a8e}
+.paletteSwatch.access span:nth-child(1),.paletteSwatch.access span:nth-child(4){background:#0072B2}
+.paletteSwatch.access span:nth-child(2),.paletteSwatch.access span:nth-child(3){background:#E69F00}
+body.accessibility .piece.whiteSide{color:#fff!important;text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000,0 1px 3px #000}
+body.accessibility .piece.blackSide{color:#111!important;text-shadow:-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,1px 1px 0 #fff,0 1px 3px #fff}
+
+#captured{font-size:13px}.log{background:#111;padding:7px;max-height:180px;overflow:auto;white-space:pre-wrap;font:11px/1.35 monospace}
+.aiThinking{color:var(--gold);font-size:12px}
+#seatOverlay{display:none;position:absolute;right:calc(22px + 365px);top:44px;width:min(330px,50vw);z-index:30;background:#181818;border:1px solid #666;border-radius:8px;padding:10px;box-shadow:0 4px 30px rgba(0,0,0,.65)}
+#seatOverlay.open{display:block}
+.seats{display:grid;grid-template-columns:auto 1fr;gap:6px;align-items:center}
+#serpentinePanel{display:none;background:#251f30;border:1px solid var(--purple);padding:10px;border-radius:8px;margin:8px 0}
+#serpentineChoices{display:flex;gap:6px;flex-wrap:wrap}
+#serpentineChoices button{font-size:22px;min-width:58px}
+
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.84);z-index:100;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex}.card{background:#222;border:1px solid #777;border-radius:10px;padding:18px;width:min(620px,94vw);max-height:90vh;overflow:auto;text-align:center}
+.choice{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}.choice button{font-size:26px;min-width:70px}
+.rules{font-size:13px;text-align:left;line-height:1.45}.rules h4{color:#e4cfa3;margin:12px 0 3px}.rules p{margin:3px 0 7px}
+
+@media(max-width:800px){
+  #shell{--boardSize:min(86vw,720px);padding:6px}
+  #topControls{margin-left:22px;width:var(--boardSize);gap:4px;justify-content:center}
+  #topControls button,.bonusTop{font-size:11px;padding:5px 6px}
+  #game{grid-template-columns:minmax(260px,1fr) 26px}
+  #rightSide{grid-column:1/3;width:94vw}
+  #panel{position:static;width:100%;max-height:none}
+  #seatOverlay{position:fixed;left:4vw;right:auto;top:18vh;width:92vw}
+  .square{font-size:clamp(22px,10vw,56px)}
+}
+</style>
+</head>
+<body>
+<header>
+<h1>Serpentine Dream Chess</h1>
+<div class="byline">WhiteRabbitGeometry · Benjamin Jason Ortlip</div>
+<div class="version">(v2.2.7 candidate)</div>
+</header>
+
+<div id="shell">
+  <div id="topControls">
+    <button id="new">New Game</button>
+    <button id="rulesBtn">Rules</button>
+    <button id="flip">Flip</button>
+    <button id="undo">Undo</button>
+    <label class="bonusTop"><input id="bonus" type="checkbox" checked> Dream Mirror Bonus</label>
+    <button id="panelToggle" title="Collapse/expand log and status">☰</button>
+  </div>
+
+  <div id="game">
+    <div id="boardWrap">
+      <div id="rankLabels" class="rankLabels"></div>
+      <div id="boardColumn">
+        <div id="board"></div>
+        <div id="fileLabels" class="fileLabels"></div>
+        <div id="boardOverlay"></div>
+      </div>
+    </div>
+
+    <div id="timerRail">
+      <button id="topAnchor" class="playerAnchor" title="Black player">♔</button>
+      <div id="timerDot"></div>
+      <button id="bottomAnchor" class="playerAnchor" title="White player">♚</button>
+    </div>
+
+    <div id="rightSide">
+      <aside id="panel">
+        <div id="palettePicker" aria-label="Board color">
+          <button class="paletteSwatch classic active" data-palette="classic" title="Classic black / cream"><span></span><span></span><span></span><span></span></button>
+          <button class="paletteSwatch bluered" data-palette="bluered" title="Blue / red"><span></span><span></span><span></span><span></span></button>
+          <button class="paletteSwatch yellowgreen" data-palette="yellowgreen" title="Yellow / green"><span></span><span></span><span></span><span></span></button>
+          <button class="paletteSwatch pinkpurple" data-palette="pinkpurple" title="Pink / purple"><span></span><span></span><span></span><span></span></button>
+          <button class="paletteSwatch access" data-palette="access" title="Accessibility blue / orange"><span></span><span></span><span></span><span></span></button>
+        </div>
+        <div id="status" class="panel status"></div>
+        <div id="thinking" class="aiThinking"></div>
+
+        <div id="serpentinePanel">
+          <b>Serpentine Choice</b>
+          <div id="serpentinePrompt" class="small"></div>
+          <div id="serpentineChoices"></div>
+          <div class="controls" style="margin-top:8px"><button id="cancelSerpentine">Cancel</button></div>
+        </div>
+
+        <div class="panel"><b>Captured</b><div id="captured"></div></div>
+        <div class="panel"><b>Session Move Log</b><div id="log" class="log"></div></div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="seatOverlay">
+    <b id="seatOverlayTitle">Seat</b>
+    <div id="seatChoices" class="choice" style="margin-top:8px">
+      <button data-seat="human">Human</button>
+      <button data-seat="random">Computer · Random</button>
+      <button data-seat="dream">Computer · Dream</button>
+      <button data-seat="serpentine">Computer · Serpentine</button>
+    </div>
+  </div>
+</div>
+
+<div id="rescueModal" class="modal"><div class="card">
+  <h2>Dream Mirror Bonus</h2><p>Rescue a captured pawn?</p>
+  <div id="rescueChoices" class="choice"></div><button id="skipRescue">Skip</button>
+</div></div>
+
+<div id="rulesModal" class="modal"><div class="card" style="position:relative"><button id="rulesX" aria-label="Close rules" style="position:absolute;right:8px;top:8px;padding:4px 8px">✕</button><h2>Rules</h2><div class="rules">
+<h4>1. Serpentine/Mirror</h4>
+<p>Black Squares are Serpentine. A Natural piece entering Serpentine triggers a fresh Serpentine Choice. (That includes moving from Black to Black.)</p>
+<p>White Squares are Mirror. Any Serpentine piece entering Mirror reverts to (Mirrors) its Natural role.</p>
+
+<h4>2. Serpentine Choice</h4>
+<p>Pieces entering Serpentine choose the role of any other Natural piece they actively control, regardless of its serpentine/mirror state. That role may persist across Serpentine Squares if the role is still available as a choice. Mirror Squares restore Natural Identity.</p>
+
+<h4>3. Natural Identity &amp; Present Role</h4>
+<p>Natural Identity and Present Role are separate. Serpentine changes Present Role, not Natural Identity. A piece Serpentining as King moves as a King but is not subject to check. Check applies only to the Natural King, regardless of its Present Role.</p>
+
+<h4>4. Castling</h4>
+<p>Players may not Castle after their first Serpentine Choice.</p>
+
+<h4>5. Queen &amp; Pawn Immunity &amp; Capture</h4>
+<p>a. Natural Queens may not capture Natural Queens.</p>
+<p>b. Natural Queens may capture Serpentine Queens.</p>
+<p>c. Serpentine Queens may not capture Natural Queens or other Serpentine Queens.</p>
+<p>d. Queens (Natural or Serpentine) may not capture a piece whose Present Role is Pawn.</p>
+<p>e. A Pawn Serpentining as another role follows that Present Role's capture rules. A Pawn Serpentining as Queen is therefore a Serpentine Queen.</p>
+<p>f. Pawns promoted by reaching the final rank become Natural Queens.</p>
+
+<h4>6. Draw &amp; Loss</h4>
+<p>Stalemate will result in a draw for both players.<br>Checkmate will result in a loss for both players.</p>
+
+<h4>7. Victory</h4>
+<p>The goal is to occupy the 4 central squares of the board (aka The Castle.)</p>
+<p><b>A. Convergence</b><br>Achieve Victory with any 4 units.</p>
+<p><b>B. Royal Convergence</b><br>Achieve Victory by occupying The Castle with both your Natural King &amp; Any Queen on your color squares.</p>
+<p><b>C. ?????</b><br>Additional Convergence configurations may be discoverable.</p>
+
+<h4>8. Dream Mirror Bonus</h4>
+<p>If you control both opponent-color squares of The Castle at the start of your turn, you may rescue a pawn from your opponent to an open square in your starting Pawn rank. (This may be toggled off.)</p>
+<p>When Dream Mirror Bonus is toggled off, Convergence Paradigm is active. Natural Kings do not threaten or capture one another, allowing additional King convergence. All other checks remain active.</p>
+
+<h4>Computer Difficulty</h4>
+<p>Random: Selects any legal action. (Beginner)<br>
+Dream: Favors session-novel states. None can alter legality. (Novice)<br>
+Serpentine: Scores legal actions before moving. (Intermediate) [May lag slower computers]</p>
+<p>All other rules are as normal for Chess.</p>
+</div><button id="closeRules">Close</button></div></div>
+
+<script>
+const FILES="abcdefgh", CENTER=new Set(["d4","e4","d5","e5"]);
+const GLYPHS={white:{king:"♔",queen:"♕",rook:"♖",bishop:"♗",knight:"♘",pawn:"♙"},black:{king:"♚",queen:"♛",rook:"♜",bishop:"♝",knight:"♞",pawn:"♟"}};
+const SHORT={king:"K",queen:"Q",rook:"R",bishop:"B",knight:"N",pawn:"P"};
+const VALUE={pawn:1,knight:3,bishop:3.2,rook:5,queen:8.5,king:0};
+
+const PALETTES={
+  classic:{mirror:"#e8ddc7",serp:"#292929",accessibility:false},
+  bluered:{mirror:"#3f6fb5",serp:"#b44747",accessibility:false},
+  yellowgreen:{mirror:"#e4c95f",serp:"#4f7a45",accessibility:false},
+  pinkpurple:{mirror:"#d99abb",serp:"#6c4a8e",accessibility:false},
+  access:{mirror:"#0072B2",serp:"#E69F00",accessibility:true}
+};
+let paletteName="classic";
+function applyPalette(name){
+  const p=PALETTES[name]||PALETTES.classic;
+  paletteName=name in PALETTES?name:"classic";
+  document.documentElement.style.setProperty("--mirror",p.mirror);
+  document.documentElement.style.setProperty("--serp",p.serp);
+  document.body.classList.toggle("accessibility",!!p.accessibility);
+  document.querySelectorAll(".paletteSwatch").forEach(b=>b.classList.toggle("active",b.dataset.palette===paletteName));
+}
+
+let state,turnHistory=[],selected=null,legalTargets=[],flipped=false,pendingChoice=null,rescuePhase=false,aiBusy=false;
+let dreamVisits=new Map(),rngState=0x5eed1234,currentSeatEdit=null,timerStart=Date.now(),timerRAF=null;
+const seatState={white:"human",black:"human"};
+
+const $=s=>document.querySelector(s);
+function clone(x){return JSON.parse(JSON.stringify(x))}
+function enemy(c){return c==="white"?"black":"white"}
+function inside(r,c){return r>=0&&r<8&&c>=0&&c<8}
+function sq(r,c){return FILES[c]+(8-r)}
+function rc(s){return [8-Number(s[1]),FILES.indexOf(s[0])]}
+function terrain(r,c){return (r+c)%2===0?"mirror":"serpentine"}
+function rand(){rngState=(1664525*rngState+1013904223)>>>0;return rngState/4294967296}
+function seat(c){return seatState[c]}
+function activeRole(p){return p.presentRole}
+function naturalKing(color,g=state){return g.pieces.find(p=>p.color===color&&p.naturalIdentity==="king")}
+function at(r,c,g=state){return g.pieces.find(p=>p.r===r&&p.c===c)||null}
+
+function makePiece(color,naturalIdentity,r,c,id=null){
+  return {id:id||`${color[0]}:${naturalIdentity}:${sq(r,c)}`,color,naturalIdentity,presentRole:naturalIdentity,r,c,moved:false,serpentine:false,rankPromoted:false};
+}
+
+function initialState(){
+  const p=[],back=["rook","knight","bishop","queen","king","bishop","knight","rook"];
+  for(let c=0;c<8;c++){
+    p.push(makePiece("black",back[c],0,c));
+    p.push(makePiece("black","pawn",1,c));
+    p.push(makePiece("white","pawn",6,c));
+    p.push(makePiece("white",back[c],7,c));
+  }
+  return {
+    turn:"white",pieces:p,captured:{white:[],black:[]},enPassant:null,bonus:true,convergenceParadigm:false,
+    result:null,resultType:null,log:[],ply:0,castlingAvailable:{white:true,black:true},
+    hiddenCastle:{active:false,formedPly:null,witness:[]},
+    affect:{white:"PERSIST",black:"PERSIST"},affectToken:0
+  };
+}
+
+function isNaturalQueen(p){return p.presentRole==="queen"&&p.naturalIdentity==="queen"&&!p.serpentine}
+function isSerpentineQueen(p){return p.presentRole==="queen"&&p.serpentine}
+function isPresentPawn(p){return p.presentRole==="pawn"}
+
+function queenCaptureAllowed(attacker,target){
+  if(attacker.presentRole!=="queen")return true;
+  if(isPresentPawn(target))return false;
+  if(isNaturalQueen(attacker)&&isNaturalQueen(target))return false;
+  if(isSerpentineQueen(attacker)&&(isNaturalQueen(target)||isSerpentineQueen(target)))return false;
+  return true; // Natural Queen -> Serpentine Queen is legal.
+}
+
+function canCapture(attacker,target,g=state){
+  if(!target||target.color===attacker.color)return false;
+  if(target.naturalIdentity==="king")return false; // kings are never captured
+  return queenCaptureAllowed(attacker,target);
+}
+
+function attackCanTarget(attacker,target,g=state){
+  if(!target||target.color===attacker.color)return false;
+  // Only Natural Kings are check targets. A piece masquerading as King is ordinary.
+  if(target.naturalIdentity==="king"){
+    // Under Convergence Paradigm Natural Kings are mutually non-hostile only to each other.
+    if(g.convergenceParadigm&&attacker.naturalIdentity==="king")return false;
+    return true;
+  }
+  return canCapture(attacker,target,g);
+}
+
+function attacksFrom(p,g=state){
+  const out=[],role=p.presentRole;
+  function add(r,c){
+    if(!inside(r,c))return true;
+    const q=at(r,c,g);
+    if(q){
+      if(q.color===p.color)return true;
+      if(attackCanTarget(p,q,g))out.push([r,c]);
+      return true; // immune pieces still block rays
+    }
+    out.push([r,c]);return false;
+  }
+  if(role==="pawn"){
+    const d=p.color==="white"?-1:1;
+    for(const dc of[-1,1])if(inside(p.r+d,p.c+dc))add(p.r+d,p.c+dc);
+  }else if(role==="knight"){
+    for(const [dr,dc] of[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]])add(p.r+dr,p.c+dc);
+  }else if(role==="king"){
+    for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++)if(dr||dc)add(p.r+dr,p.c+dc);
+  }else{
+    const dirs=[];
+    if(role==="rook"||role==="queen")dirs.push([-1,0],[1,0],[0,-1],[0,1]);
+    if(role==="bishop"||role==="queen")dirs.push([-1,-1],[-1,1],[1,-1],[1,1]);
+    for(const[dr,dc]of dirs){let r=p.r+dr,c=p.c+dc;while(inside(r,c)){if(add(r,c))break;r+=dr;c+=dc}}
+  }
+  return out;
+}
+function attacked(r,c,by,g=state){return g.pieces.some(p=>p.color===by&&attacksFrom(p,g).some(([rr,cc])=>rr===r&&cc===c))}
+function inCheck(color,g=state){const k=naturalKing(color,g);return !!k&&attacked(k.r,k.c,enemy(color),g)}
+
+function rolesFor(p,g=state){
+  const roles=[];
+  for(const q of g.pieces){
+    if(q.color!==p.color||q.id===p.id)continue;
+    const role=q.naturalIdentity;
+    if(!roles.includes(role))roles.push(role);
+  }
+  return roles;
+}
+
+function pseudo(p,g=state){
+  const out=[],role=p.presentRole;
+  function add(r,c,special=null){
+    if(!inside(r,c))return true;
+    const q=at(r,c,g);
+    if(q&&q.color===p.color)return true;
+    if(q){
+      if(q.naturalIdentity==="king")return true;
+      if(!canCapture(p,q,g))return true;
+    }
+    out.push({r,c,special,capture:q?q.id:null});
+    return !!q;
+  }
+
+  if(role==="pawn"){
+    const d=p.color==="white"?-1:1,start=p.color==="white"?6:1;
+    if(inside(p.r+d,p.c)&&!at(p.r+d,p.c,g)){
+      out.push({r:p.r+d,c:p.c,special:null,capture:null});
+      if(p.naturalIdentity==="pawn"&&!p.moved&&p.r===start&&!at(p.r+2*d,p.c,g))out.push({r:p.r+2*d,c:p.c,special:"double",capture:null});
+    }
+    for(const dc of[-1,1]){
+      const r=p.r+d,c=p.c+dc;if(!inside(r,c))continue;
+      const q=at(r,c,g);
+      if(q&&q.color!==p.color&&q.naturalIdentity!=="king"&&canCapture(p,q,g))out.push({r,c,special:null,capture:q.id});
+      else if(p.naturalIdentity==="pawn"&&p.presentRole==="pawn"&&g.enPassant&&g.enPassant.r===r&&g.enPassant.c===c)out.push({r,c,special:"ep",capture:g.enPassant.pawnId});
+    }
+  }else if(role==="knight"){
+    for(const [dr,dc] of[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]])add(p.r+dr,p.c+dc);
+  }else if(role==="king"){
+    for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++)if(dr||dc)add(p.r+dr,p.c+dc);
+
+    // Castling belongs only to the Natural King and only before that player's first Serpentine Choice.
+    if(p.naturalIdentity==="king"&&!p.serpentine&&g.castlingAvailable[p.color]&&!p.moved&&!inCheck(p.color,g)){
+      const row=p.color==="white"?7:0;
+      if(p.r===row&&p.c===4){
+        let rook=at(row,7,g);
+        if(rook&&rook.color===p.color&&rook.naturalIdentity==="rook"&&!rook.moved&&![5,6].some(c=>at(row,c,g))&&!attacked(row,5,enemy(p.color),g)&&!attacked(row,6,enemy(p.color),g))out.push({r:row,c:6,special:"castleK",capture:null});
+        rook=at(row,0,g);
+        if(rook&&rook.color===p.color&&rook.naturalIdentity==="rook"&&!rook.moved&&![1,2,3].some(c=>at(row,c,g))&&!attacked(row,3,enemy(p.color),g)&&!attacked(row,2,enemy(p.color),g))out.push({r:row,c:2,special:"castleQ",capture:null});
+      }
+    }
+  }else{
+    const dirs=[];
+    if(role==="rook"||role==="queen")dirs.push([-1,0],[1,0],[0,-1],[0,1]);
+    if(role==="bishop"||role==="queen")dirs.push([-1,-1],[-1,1],[1,-1],[1,1]);
+    for(const[dr,dc]of dirs){let r=p.r+dr,c=p.c+dc;while(inside(r,c)){if(add(r,c))break;r+=dr;c+=dc}}
+  }
+  return out;
+}
+
+function simulate(g,pid,m,role=null){
+  const n=clone(g),p=n.pieces.find(x=>x.id===pid),fr=p.r,fc=p.c;
+  if(m.capture){
+    const q=n.pieces.find(x=>x.id===m.capture);
+    if(q){
+      n.captured[q.color].push({naturalIdentity:q.naturalIdentity,presentRole:q.presentRole});
+      n.pieces=n.pieces.filter(x=>x.id!==q.id);
+    }
+  }
+  if(m.special==="castleK"){
+    const r=at(fr,7,n);r.c=5;r.moved=true;
+    if(terrain(r.r,r.c)==="mirror"){r.presentRole=r.naturalIdentity;r.serpentine=false}
+  }
+  if(m.special==="castleQ"){
+    const r=at(fr,0,n);r.c=3;r.moved=true;
+    if(terrain(r.r,r.c)==="mirror"){r.presentRole=r.naturalIdentity;r.serpentine=false}
+  }
+
+  p.r=m.r;p.c=m.c;p.moved=true;
+
+  if(terrain(p.r,p.c)==="mirror"){
+    p.presentRole=p.naturalIdentity;p.serpentine=false;
+  }else if(role!==null){
+    p.presentRole=role;p.serpentine=true;
+    n.castlingAvailable[p.color]=false;
+  }
+
+  n.enPassant=null;
+  if(p.naturalIdentity==="pawn"&&p.presentRole==="pawn"&&m.special==="double")n.enPassant={r:(fr+p.r)/2,c:fc,pawnId:p.id};
+
+  // Game-specific rank promotion is automatic and always to Natural Queen.
+  if(p.naturalIdentity==="pawn"&&(p.r===0||p.r===7)){
+    p.naturalIdentity="queen";p.presentRole="queen";p.serpentine=false;p.rankPromoted=true;
+  }
+  return n;
+}
+
+function legalActionsForPiece(p,g=state){
+  const out=[];
+  for(const m of pseudo(p,g)){
+    let roles;
+    if(terrain(m.r,m.c)==="serpentine"){
+      roles=rolesFor(p,g); // fresh choice every Serpentine entry, including Black -> Black
+      if(!roles.length)continue;
+    }else roles=[null];
+
+    for(const role of roles){
+      const n=simulate(g,p.id,m,role);
+      // Legality always checks the Natural King, even if that King currently wears another role.
+      if(!inCheck(p.color,n))out.push({pieceId:p.id,from:[p.r,p.c],move:m,role});
+    }
+  }
+  return out;
+}
+function allActions(color,g=state){return g.pieces.filter(p=>p.color===color).flatMap(p=>legalActionsForPiece(p,g))}
+
+function centerFor(color){return color==="white"?["d5","e4"]:["d4","e5"]}
+function convergence(color,g=state){
+  return [...CENTER].every(s=>{const[r,c]=rc(s),p=at(r,c,g);return p&&p.color===color});
+}
+function royalConvergence(color,g=state){
+  const k=naturalKing(color,g);
+  const queens=g.pieces.filter(p=>p.color===color&&p.naturalIdentity==="queen");
+  if(!k||!queens.length)return false;
+  const set=new Set(centerFor(color));
+  if(!set.has(sq(k.r,k.c)))return false;
+
+  if(color==="white"){
+    // White's Castle-color squares are Mirror: Natural King + Natural Queen appear naturally.
+    return k.presentRole==="king"&&queens.some(q=>
+      set.has(sq(q.r,q.c))&&sq(q.r,q.c)!==sq(k.r,k.c)&&q.presentRole==="queen"
+    );
+  }
+
+  // Black's Castle-color squares are Serpentine: the Natural King and Natural Queen
+  // must serpentiningly exchange roles with each other.
+  return k.presentRole==="queen"&&queens.some(q=>
+    set.has(sq(q.r,q.c))&&sq(q.r,q.c)!==sq(k.r,k.c)&&q.presentRole==="king"
+  );
+}
+function twoKingConvergence(g=state){
+  if(!g.convergenceParadigm)return null;
+  const w=naturalKing("white",g),b=naturalKing("black",g);
+  if(!w||!b||!CENTER.has(sq(w.r,w.c))||!CENTER.has(sq(b.r,b.c)))return null;
+  const sameParity=((w.r+w.c)&1)===((b.r+b.c)&1);
+  return {type:sameParity?"king-same":"king-opposite",text:"COOPERATIVE VICTORY — KING CONVERGENCE"};
+}
+
+function hiddenCastleComplete(g){
+  const whiteSquares=["d5","e4"],blackSquares=["d4","e5"];
+  const ownsRook=(s,color)=>{const[r,c]=rc(s),p=at(r,c,g);return !!p&&p.color===color&&p.presentRole==="rook"};
+  return whiteSquares.every(s=>ownsRook(s,"white"))&&blackSquares.every(s=>ownsRook(s,"black"));
+}
+function updateHiddenCastle(before,after,mover){
+  const is=hiddenCastleComplete(after);
+  if(!is){after.hiddenCastle={active:false,formedPly:null,witness:[]};return null}
+  after.hiddenCastle={active:true,formedPly:after.ply,witness:["white","black"]};
+  return {type:"castle",text:"COOPERATIVE VICTORY — CASTLE CONVERGENCE"};
+}
+
+function terminalAfter(g,mover){
+  const kc=twoKingConvergence(g);if(kc)return kc;
+  if(royalConvergence(mover,g))return {type:"royal",text:`${mover.toUpperCase()} WINS — ROYAL CONVERGENCE`};
+  if(convergence(mover,g))return {type:"convergence",text:`${mover.toUpperCase()} WINS — CONVERGENCE`};
+  const opp=enemy(mover),a=allActions(opp,g);
+  if(!a.length)return inCheck(opp,g)
+    ?{type:"mate",text:"CHECKMATE — BOTH PLAYERS LOSE"}
+    :{type:"stalemate",text:"STALEMATE — DRAW"};
+  return null;
+}
+
+function distanceToCastle(p){
+  let best=99;
+  for(const s of CENTER){const[r,c]=rc(s);best=Math.min(best,Math.abs(p.r-r)+Math.abs(p.c-c))}
+  return best;
+}
+function persistencePotential(color,g){
+  // Compact directional measure: Castle presence + proximity + legal access.
+  // It is telemetry/UI only; it never alters legality or computer policy.
+  let score=0;
+  for(const p of g.pieces.filter(x=>x.color===color)){
+    if(CENTER.has(sq(p.r,p.c)))score+=4;
+    score+=Math.max(0,3-distanceToCastle(p))*.25;
+  }
+  const legal=allActions(color,g);
+  score+=legal.filter(a=>CENTER.has(sq(a.move.r,a.move.c))).length*.3;
+  return score;
+}
+function classifyAffect(before,after,color){
+  const d=persistencePotential(color,after)-persistencePotential(color,before);
+  if(d>.20)return "HOPE";
+  if(d<-.20)return "FEAR";
+  return "PERSIST";
+}
+function updateAffects(before,after){
+  after.affect={
+    white:classifyAffect(before,after,"white"),
+    black:classifyAffect(before,after,"black")
+  };
+  after.affectToken=(before.affectToken||0)+1;
+}
+
+function opponentCenters(color){return centerFor(enemy(color))}
+function canRescue(color,g=state){
+  if(!g.bonus)return false;
+  const has=g.captured[color].some(x=>x.naturalIdentity==="pawn");if(!has)return false;
+  const protects=opponentCenters(color).every(s=>{const[r,c]=rc(s);return attacked(r,c,color,g)});
+  if(!protects)return false;
+  const row=color==="white"?6:1;
+  return Array.from({length:8},(_,c)=>c).some(c=>!at(row,c,g));
+}
+function rescueSquares(color,g=state){const row=color==="white"?6:1;return Array.from({length:8},(_,c)=>[row,c]).filter(([r,c])=>!at(r,c,g))}
+function applyRescue(color,r,c){
+  const idx=state.captured[color].findIndex(x=>x.naturalIdentity==="pawn");if(idx<0)return;
+  state.captured[color].splice(idx,1);
+  state.pieces.push(makePiece(color,"pawn",r,c,`rescued:${state.ply}:${color}:${sq(r,c)}`));
+  state.log.push(`${color.toUpperCase()} rescues pawn to ${sq(r,c)}`);
+  rescuePhase=false;$("#rescueModal").classList.remove("open");render();maybeComputerTurn();
+}
+
+function notation(action,before,after){
+  const mark=action.move.capture?"x":"-",from=sq(...action.from),to=sq(action.move.r,action.move.c);
+  let s=`${before.color[0].toUpperCase()} ${SHORT[before.naturalIdentity]} ${from}${mark}${to}`;
+  if(after.rankPromoted&&!before.rankPromoted&&before.naturalIdentity==="pawn")s+="=Q";
+  else if(after.presentRole!==after.naturalIdentity)s+=`(${SHORT[after.presentRole]})`;
+  return s;
+}
+
+async function applyAction(action,{computer=false}={}){
+  if(state.result)return;
+  const p=state.pieces.find(x=>x.id===action.pieceId);if(!p)return;
+  const beforeState=clone(state),beforePiece=clone(p),mover=state.turn;
+  let n=simulate(state,p.id,action.move,action.role),after=n.pieces.find(x=>x.id===p.id);
+  n.log.push(notation(action,beforePiece,after));
+  n.turn=enemy(mover);n.ply=(state.ply||0)+1;
+  updateAffects(beforeState,n);
+
+  let term=updateHiddenCastle(beforeState,n,mover);
+  if(!term)term=terminalAfter(n,mover);
+  if(term){
+    n.result=`${term.text} · ${n.ply} MOVES`;
+    n.resultType=term.type;
+    n.log.push(`${term.text} · TOTAL MOVES: ${n.ply}`);
+  }
+  state=n;selected=null;legalTargets=[];pendingChoice=null;
+  render();
+  if(!state.result)await startTurn();
+}
+
+function material(g,color){return g.pieces.filter(p=>p.color===color).reduce((s,p)=>s+(VALUE[p.naturalIdentity]||0),0)}
+function mobility(g,color){return allActions(color,g).length}
+function centerPresence(g,color){let s=0;for(const x of CENTER){const[r,c]=rc(x),p=at(r,c,g);if(p&&p.color===color)s++}return s}
+function canonicalHash(g){
+  const p=g.pieces.map(x=>[x.color,x.naturalIdentity,x.presentRole,x.r,x.c,x.moved,x.serpentine].join(":")).sort().join("|");
+  return g.turn+";"+p+";"+JSON.stringify(g.enPassant||null);
+}
+function scoreAction(a,g,color){
+  const n=simulate(g,a.pieceId,a.move,a.role),term=terminalAfter(n,color);
+  if(term?.type==="royal"||term?.type==="convergence"||term?.type?.startsWith("king"))return 100000;
+  let s=0;
+  if(a.move.capture){const q=g.pieces.find(x=>x.id===a.move.capture);s+=(VALUE[q?.naturalIdentity]||1)*20}
+  s+=(material(n,color)-material(n,enemy(color)))*2.2;
+  s+=centerPresence(n,color)*5;s+=mobility(n,color)*.12;s-=inCheck(color,n)?1000:0;
+  return s;
+}
+function chooseComputer(policy,color){
+  const acts=allActions(color,state);if(!acts.length)return null;
+  if(policy==="random")return acts[Math.floor(rand()*acts.length)];
+  if(policy==="dream"){
+    let best=[],bestV=Infinity;
+    for(const a of acts){
+      const n=simulate(state,a.pieceId,a.move,a.role),h=canonicalHash(n),v=dreamVisits.get(h)||0;
+      if(v<bestV){bestV=v;best=[a]}else if(v===bestV)best.push(a);
+    }
+    const a=best[Math.floor(rand()*best.length)],n=simulate(state,a.pieceId,a.move,a.role),h=canonicalHash(n);
+    dreamVisits.set(h,(dreamVisits.get(h)||0)+1);return a;
+  }
+  let scored=acts.map(a=>({a,s:scoreAction(a,state,color)}));scored.sort((x,y)=>y.s-x.s);
+  const top=scored.slice(0,Math.min(4,scored.length)),weights=[.55,.25,.13,.07];
+  let r=rand(),acc=0;for(let i=0;i<top.length;i++){acc+=weights[i]||.03;if(r<=acc)return top[i].a}
+  return top[0].a;
+}
+
+function showRoleChoice(p,m){
+  pendingChoice={pieceId:p.id,move:m};
+  const box=$("#serpentineChoices");box.innerHTML="";
+  $("#serpentinePrompt").textContent=`${sq(p.r,p.c)} → ${sq(m.r,m.c)}. Choose a role.`;
+  for(const role of m.roles){
+    const b=document.createElement("button");
+    b.innerHTML=`${GLYPHS[p.color][role]}<div class="small">${role}</div>`;
+    b.onclick=()=>finishRole(role);box.appendChild(b);
+  }
+  $("#serpentinePanel").style.display="block";
+}
+function finishRole(role){
+  if(!pendingChoice)return;
+  const {pieceId,move}=pendingChoice,p=state.pieces.find(x=>x.id===pieceId);
+  $("#serpentinePanel").style.display="none";pendingChoice=null;
+  applyAction({pieceId,from:[p.r,p.c],move,role});
+}
+function cancelSerpentineChoice(){
+  pendingChoice=null;
+  $("#serpentinePanel").style.display="none";
+  selected=null;legalTargets=[];
+  render();
+}
+$("#cancelSerpentine").onclick=cancelSerpentineChoice;
+function mergedMovesForHuman(p){
+  const acts=legalActionsForPiece(p,state),m={};
+  for(const a of acts){
+    const k=`${a.move.r},${a.move.c}`;
+    if(!m[k])m[k]={...a.move,roles:[]};
+    if(a.role!==null&&!m[k].roles.includes(a.role))m[k].roles.push(a.role);
+  }
+  return Object.values(m);
+}
+function clickSquare(r,c){
+  if(state.result||rescuePhase||pendingChoice||aiBusy||seat(state.turn)!=="human")return;
+  const p=at(r,c);
+  if(selected){
+    const sp=state.pieces.find(x=>x.id===selected),m=legalTargets.find(x=>x.r===r&&x.c===c);
+    if(m){
+      if(terrain(r,c)==="serpentine")showRoleChoice(sp,m);
+      else applyAction({pieceId:sp.id,from:[sp.r,sp.c],move:m,role:null});
+      return;
+    }
+  }
+  if(p&&p.color===state.turn){selected=p.id;legalTargets=mergedMovesForHuman(p)}
+  else{selected=null;legalTargets=[]}
+  render();
+}
+
+function buildLabels(){
+  const ranks=$("#rankLabels"),files=$("#fileLabels");ranks.innerHTML="";files.innerHTML="";
+  const rs=flipped?[1,2,3,4,5,6,7,8]:[8,7,6,5,4,3,2,1],fs=flipped?[..."hgfedcba"]:[..."abcdefgh"];
+  rs.forEach(x=>{const d=document.createElement("div");d.textContent=x;ranks.appendChild(d)});
+  fs.forEach(x=>{const d=document.createElement("div");d.textContent=x;files.appendChild(d)});
+}
+
+function renderAffectOverlay(color,text){
+  const k=naturalKing(color,state);if(!k)return;
+  const board=$("#board"),rows=flipped?[7,6,5,4,3,2,1,0]:[0,1,2,3,4,5,6,7],cols=flipped?[7,6,5,4,3,2,1,0]:[0,1,2,3,4,5,6,7];
+  const vr=rows.indexOf(k.r),vc=cols.indexOf(k.c);
+  const el=document.createElement("div");el.className=`kingAffect ${text.toLowerCase()}`;el.textContent=text;
+  el.style.left=`${(vc+.5)*12.5}%`;el.style.top=`${(vr+.45)*12.5}%`;
+  board.appendChild(el);setTimeout(()=>el.remove(),1750);
+}
+
+let lastAffectToken=-1;
+function showBoardMessage(text,persistent=false){
+  const o=$("#boardOverlay");o.className=persistent?"terminal":"transient";o.textContent=text;
+  if(!persistent)setTimeout(()=>{if(o.textContent===text){o.textContent="";o.className=""}},2200);
+}
+function render(){
+  buildLabels();
+  const board=$("#board");board.innerHTML="";board.classList.toggle("paradigm",state.convergenceParadigm);
+  const rows=flipped?[7,6,5,4,3,2,1,0]:[0,1,2,3,4,5,6,7],cols=flipped?[7,6,5,4,3,2,1,0]:[0,1,2,3,4,5,6,7];
+  const movableIds=new Set();
+  if(!state.result&&seat(state.turn)==="human")for(const p of state.pieces.filter(x=>x.color===state.turn))if(legalActionsForPiece(p,state).length)movableIds.add(p.id);
+
+  for(const r of rows)for(const c of cols){
+    const d=document.createElement("div"),p=at(r,c);
+    d.className=`square ${terrain(r,c)} ${CENTER.has(sq(r,c))?"center":""}`;
+    if(selected&&p?.id===selected)d.classList.add("selected");
+    if(p&&movableIds.has(p.id))d.classList.add("movable");
+    const m=legalTargets.find(x=>x.r===r&&x.c===c);if(m)d.classList.add(m.capture?"capture":"legal");
+    if(p){
+      const s=document.createElement("span");s.className=`piece ${p.color==="white"?"whiteSide":"blackSide"}`;
+      // FACE = PRESENT ROLE. Corner badge = NATURAL IDENTITY.
+      s.textContent=GLYPHS[p.color][p.presentRole];d.appendChild(s);
+      if(p.presentRole!==p.naturalIdentity){
+        const b=document.createElement("span");b.className="naturalBadge";b.textContent=SHORT[p.naturalIdentity];d.appendChild(b);
+      }
+    }
+    d.onclick=()=>clickSquare(r,c);board.appendChild(d);
+  }
+
+  $("#status").innerHTML=state.result?state.result:`${state.turn.toUpperCase()} TO MOVE · ${seat(state.turn).toUpperCase()}${inCheck(state.turn)?" · CHECK":""}`;
+  $("#captured").textContent=`White lost: ${state.captured.white.map(x=>SHORT[x.naturalIdentity]).join(" ")||"—"} | Black lost: ${state.captured.black.map(x=>SHORT[x.naturalIdentity]).join(" ")||"—"}`;
+  $("#log").textContent=state.log.join("\n");$("#log").scrollTop=$("#log").scrollHeight;
+  $("#bonus").checked=state.bonus;
+
+  if(state.result)showBoardMessage(state.result,true);
+  else if($("#boardOverlay").classList.contains("terminal")){$("#boardOverlay").textContent="";$("#boardOverlay").className=""}
+
+  if(state.affectToken!==lastAffectToken){
+    lastAffectToken=state.affectToken;
+    requestAnimationFrame(()=>{renderAffectOverlay("white",state.affect.white);renderAffectOverlay("black",state.affect.black)});
+  }
+}
+function seatLabel(v){return v==="human"?"Human":`Computer · ${v[0].toUpperCase()+v.slice(1)}`}
+
+async function startTurn(){
+  rescuePhase=false;if(state.result)return;
+  const marker=clone(state);
+  const last=turnHistory[turnHistory.length-1];
+  if(!last||JSON.stringify(last)!==JSON.stringify(marker))turnHistory.push(marker);
+  timerStart=Date.now();
+
+  if(canRescue(state.turn,state)){
+    if(seat(state.turn)==="human"){
+      rescuePhase=true;const box=$("#rescueChoices");box.innerHTML="";
+      for(const[r,c]of rescueSquares(state.turn)){const b=document.createElement("button");b.textContent=sq(r,c);b.onclick=()=>applyRescue(state.turn,r,c);box.appendChild(b)}
+      $("#rescueModal").classList.add("open");return;
+    }
+    const pol=seat(state.turn),squares=rescueSquares(state.turn);
+    if(pol==="serpentine"||rand()<.65){const[r,c]=squares[Math.floor(rand()*squares.length)];applyRescue(state.turn,r,c);return}
+  }
+  maybeComputerTurn();
+}
+async function maybeComputerTurn(){
+  if(state.result||rescuePhase||pendingChoice||aiBusy)return;
+  const pol=seat(state.turn);if(pol==="human")return;
+  aiBusy=true;$("#thinking").textContent=`${state.turn} ${pol} computer is considering…`;render();
+  await new Promise(r=>setTimeout(r,220));
+  const a=chooseComputer(pol,state.turn);$("#thinking").textContent="";
+  if(a)await applyAction(a,{computer:true});aiBusy=false;
+  if(!state.result)setTimeout(()=>maybeComputerTurn(),80);
+}
+
+function newGame(){
+  const bonus=$("#bonus").checked;
+  state=initialState();state.bonus=bonus;state.convergenceParadigm=!bonus;
+  turnHistory=[];selected=null;legalTargets=[];pendingChoice=null;rescuePhase=false;aiBusy=false;dreamVisits.clear();
+  rngState=((Date.now()>>>0)^0x5eed1234)>>>0;lastAffectToken=-1;
+  $("#serpentinePanel").style.display="none";$("#boardOverlay").textContent="";$("#boardOverlay").className="";
+  syncRailAnchors();render();startTurn();
+}
+function undo(){
+  if(aiBusy)return;
+  if(pendingChoice){cancelSerpentineChoice();return}
+  if(turnHistory.length<2)return;
+  turnHistory.pop();
+  state=clone(turnHistory[turnHistory.length-1]);
+  selected=null;legalTargets=[];pendingChoice=null;rescuePhase=false;
+  $("#rescueModal").classList.remove("open");$("#serpentinePanel").style.display="none";
+  $("#boardOverlay").textContent="";$("#boardOverlay").className="";
+  lastAffectToken=state.affectToken;timerStart=Date.now();render();
+  setTimeout(()=>maybeComputerTurn(),40);
+}
+
+function visualTopColor(){return flipped?"white":"black"}
+function visualBottomColor(){return flipped?"black":"white"}
+function editSeat(color){
+  if($("#seatOverlay").classList.contains("open")&&currentSeatEdit===color){
+    $("#seatOverlay").classList.remove("open");currentSeatEdit=null;return;
+  }
+  currentSeatEdit=color;
+  $("#seatOverlayTitle").textContent=`${color[0].toUpperCase()+color.slice(1)} Seat`;
+  $("#seatOverlay").classList.add("open");
+}
+$("#topAnchor").onclick=()=>editSeat(visualTopColor());
+$("#bottomAnchor").onclick=()=>editSeat(visualBottomColor());
+$("#seatChoices").onclick=e=>{
+  const b=e.target.closest("button[data-seat]");if(!b||!currentSeatEdit)return;
+  seatState[currentSeatEdit]=b.dataset.seat;
+  $("#seatOverlay").classList.remove("open");currentSeatEdit=null;
+  render();maybeComputerTurn();
+};
+
+
+$("#palettePicker").onclick=e=>{
+  const b=e.target.closest(".paletteSwatch");
+  if(!b)return;
+  applyPalette(b.dataset.palette);
+  render();
+};
+$("#panelToggle").onclick=()=>$("#rightSide").classList.toggle("collapsed");
+function syncRailAnchors(){
+  const top=visualTopColor(),bottom=visualBottomColor();
+  const setAnchor=(el,color)=>{
+    el.textContent=color==="white"?"♔":"♚";
+    el.classList.toggle("whitePlayer",color==="white");
+    el.classList.toggle("blackPlayer",color==="black");
+    el.title=`${color[0].toUpperCase()+color.slice(1)} player`;
+  };
+  setAnchor($("#topAnchor"),top);setAnchor($("#bottomAnchor"),bottom);
+}
+$("#new").onclick=newGame;$("#undo").onclick=undo;$("#flip").onclick=()=>{
+  flipped=!flipped;syncRailAnchors();render();
+};
+$("#bonus").onchange=()=>{
+  state.bonus=$("#bonus").checked;state.convergenceParadigm=!state.bonus;
+  render();
+  if(!state.bonus)showBoardMessage("CONVERGENCE PARADIGM",false);
+};
+$("#skipRescue").onclick=()=>{rescuePhase=false;$("#rescueModal").classList.remove("open");maybeComputerTurn()};
+$("#rulesBtn").onclick=()=>$("#rulesModal").classList.add("open");$("#closeRules").onclick=()=>$("#rulesModal").classList.remove("open");$("#rulesX").onclick=()=>$("#rulesModal").classList.remove("open");
+
+const TIMER_TRAVEL_SECONDS=30;
+function animateTimer(){
+  const elapsed=(Date.now()-timerStart)/1000;
+  const progress=Math.min(1,elapsed/TIMER_TRAVEL_SECONDS);
+  // Travel only through the gradient between the player icons, then stay.
+  const rail=$("#timerRail"),h=rail.clientHeight||1;
+  const topEdge=30,bottomEdge=Math.max(30,h-30);
+  const visualWhiteAtTop=flipped;
+  const targetTop=(state?.turn==="white")===visualWhiteAtTop;
+  const start=targetTop?bottomEdge:topEdge,target=targetTop?topEdge:bottomEdge;
+  const px=start+(target-start)*progress;
+  $("#timerDot").style.top=`${px}px`;
+  timerRAF=requestAnimationFrame(animateTimer);
+}
+
+applyPalette("classic");newGame();animateTimer();
+</script>
+</body>
+</html>
