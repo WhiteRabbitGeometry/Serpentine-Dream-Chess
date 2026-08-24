@@ -107,15 +107,15 @@ body.accessibility .piece.blackSide{color:#111!important;text-shadow:-1px -1px 0
 <header>
 <h1>Serpentine Dream Chess</h1>
 <div class="byline">WhiteRabbitGeometry · Benjamin Jason Ortlip</div>
-<div class="version">(v2.2.8 candidate)</div>
+<div class="version">(v2.2.8 Persistent)</div>
 </header>
 
 <div id="shell">
   <div id="topControls">
     <button id="new">New Game</button>
     <button id="rulesBtn">Rules</button>
-    <button id="flip">Flip</button>
-    <button id="undo">Undo</button>
+    <button id="flip">Flip Board</button>
+    <button id="undo">Undo Move</button>
     <label class="bonusTop"><input id="bonus" type="checkbox" checked> Dream Mirror Bonus</label>
     <button id="panelToggle" title="Collapse/expand log and status">☰</button>
   </div>
@@ -152,7 +152,7 @@ body.accessibility .piece.blackSide{color:#111!important;text-shadow:-1px -1px 0
           <b>Serpentine Choice</b>
           <div id="serpentinePrompt" class="small"></div>
           <div id="serpentineChoices"></div>
-          <div class="controls" style="margin-top:8px"><button id="cancelSerpentine">Cancel</button></div>
+          <div class="controls" style="margin-top:8px"><button id="cancelSerpentine">Choose Another Move</button></div>
         </div>
 
         <div class="panel"><b>Captured</b><div id="captured"></div></div>
@@ -165,15 +165,15 @@ body.accessibility .piece.blackSide{color:#111!important;text-shadow:-1px -1px 0
     <b id="seatOverlayTitle">Seat</b>
     <div id="seatChoices" class="choice" style="margin-top:8px">
       <button data-seat="human">Human</button>
-      <button data-seat="random">Computer · Random</button>
-      <button data-seat="dream">Computer · Dream</button>
-      <button data-seat="serpentine">Computer · Serpentine</button>
+      <button data-seat="random">Random · Computer (Easy)</button>
+      <button data-seat="dream">Dream · Computer · Dream (Normal)</button>
+      <button data-seat="serpentine">Serpentine · Computer (Hard)</button>
     </div>
   </div>
 </div>
 
 <div id="rescueModal" class="modal"><div class="card">
-  <h2>Dream Mirror Bonus</h2><p>Rescue a captured pawn?</p>
+  <h2>Dream Mirror Bonus</h2><p>Rescue a captured pawn from The Castle?</p>
   <div id="rescueChoices" class="choice"></div><button id="skipRescue">Skip</button>
 </div></div>
 
