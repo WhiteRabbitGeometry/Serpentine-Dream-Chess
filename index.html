@@ -178,45 +178,64 @@ body.accessibility .piece.blackSide{color:#111!important;text-shadow:-1px -1px 0
 </div></div>
 
 <div id="rulesModal" class="modal"><div class="card" style="position:relative"><button id="rulesX" aria-label="Close rules" style="position:absolute;right:8px;top:8px;padding:4px 8px">✕</button><h2>Rules</h2><div class="rules">
-<h4>1. Serpentine/Mirror</h4>
-<p>Black Squares are Serpentine. A Natural piece entering Serpentine triggers a fresh Serpentine Choice. (That includes moving from Black to Black.)</p>
-<p>White Squares are Mirror. Any Serpentine piece entering Mirror reverts to (Mirrors) its Natural role.</p>
+<p><~_~_~_~_></p>
+  <h4>1. Serpentine/Mirror</h4>
+<p>White Squares are Mirror Squares. Black Squares are Serpentine Squares.</p>
 
 <h4>2. Serpentine Choice</h4>
-<p>Pieces entering Serpentine choose the role of any other Natural piece they actively control, regardless of its serpentine/mirror state. That role may persist across Serpentine Squares if the role is still available as a choice. Mirror Squares restore Natural Identity.</p>
+<p>When a piece lands on a Serpentine Square, it chooses the Natural Role of any other piece you control. It remains in that Role until it lands on another Serpentine Square and makes a new Serpentine Choice again, or lands on a White Square. White Squares revert a piece back to its Natural Role.</p>
 
-<h4>3. Natural Identity &amp; Present Role</h4>
-<p>Natural Identity and Present Role are separate. Serpentine changes Present Role, not Natural Identity. A piece Serpentining as King moves as a King but is not subject to check. Check applies only to the Natural King, regardless of its Present Role.</p>
+<h4>3. Castling</h4>
+<p>A player may not Castle after their first Serpentine Choice. </p>
 
-<h4>4. Castling</h4>
-<p>Players may not Castle after their first Serpentine Choice.</p>
+<h4>4. Stalemate</h4>
+<p>Stalemate is a mutual draw.</p>
 
-<h4>5. Queen &amp; Pawn Immunity &amp; Capture</h4>
-<p>a. Natural Queens may not capture Natural Queens.</p>
-<p>b. Natural Queens may capture Serpentine Queens.</p>
-<p>c. Serpentine Queens may not capture Natural Queens or other Serpentine Queens.</p>
-<p>d. Queens (Natural or Serpentine) may not capture a piece whose Present Role is Pawn.</p>
-<p>e. A Pawn Serpentining as another role follows that Present Role's capture rules. A Pawn Serpentining as Queen is therefore a Serpentine Queen.</p>
-<p>f. Pawns promoted by reaching the final rank become Natural Queens.</p>
+<h4>5. Checkmate</h4>
+<p>Checkmate is a mutual loss.</p>
 
-<h4>6. Draw &amp; Loss</h4>
-<p>Stalemate will result in a draw for both players.<br>Checkmate will result in a loss for both players.</p>
+<h4>6. Victory</h4>
+<p>Victory is achieved by occupying and maintaining control of the four center squares (aka .The Castle').</p>
 
-<h4>7. Victory</h4>
-<p>The goal is to occupy the 4 central squares of the board (aka The Castle.)</p>
-<p><b>A. Convergence</b><br>Achieve Victory with any 4 units.</p>
-<p><b>B. Royal Convergence</b><br>Achieve Victory by occupying The Castle with both your Natural King &amp; Any Queen on your color squares.</p>
-<p><b>C. ?????</b><br>Additional Convergence configurations may be discoverable.</p>
+<h4>7. Queens &amp; Pawns</h4>
+<p>Pawn & Queen interaction is the most complicated change from normal Chess.</p>  
+<p>Thematically, Pawns are future Queens, but the Queen is afraid of being usurped by the Pawns, because her Role is replaceable as a function. Serpentine Queens aren't real (Natural) Queens. A Pawn Serpentining as a Queen has claimed their Role before earning it by Rank Promotion. So:</p>
+  
 
+<h5>7a.</h5> 
+<p>Natural Queens may not capture and do not threaten other Natural Queens.</p>
+
+<h5>7b.</h5> 
+<p>Serpentine Queens may not capture or and do not threaten other Serpentine Queens OR Natural Queens.</p>
+
+<h5>7c.</h5> 
+<p>Neither Natural Queens nor Serpentine Queens may capture or threaten a piece whose current Role is Pawn.<p> 
+
+<p>In short: Natural Queen>Serpentine Queen.​</p>
+
+<p>Natural Queens can capture Serpentine Queens, but not Natural Queens or a piece with the current role of Pawn.</p>
+
+<p>Serpentine Queens can capture neither kind of Queen nor Pawns.</p>
+
+<p>Pawns can capture normally unless currently acting as Queens.</p>
+  
 <h4>8. Dream Mirror Bonus</h4>
 <p>If you control both opponent-color squares of The Castle at the start of your turn, you may rescue a pawn from your opponent to an open square in your starting Pawn rank. (This may be toggled off.)</p>
 <p>When Dream Mirror Bonus is toggled off, Convergence Paradigm is active. Natural Kings do not threaten or capture one another, allowing additional King convergence. All other checks remain active.</p>
 
+<h4>Convergence Victories</h4>
+<p><b>A. Convergence</b><br>Achieve Victory with any 4 units.</p>
+<p><b>B. Royal Convergence</b><br>Achieve Victory by occupying The Castle with both your Natural King &amp; Any Queen on your color squares.</p>
+<p><b>C. ?????</b><br>Additional Convergence configurations may be discoverable.</p>
+
+<p><~_~_~_~_></p>
+  
 <h4>Computer Difficulty</h4>
 <p>Random: Selects any legal action. (Beginner)<br>
 Dream: Favors session-novel states. None can alter legality. (Novice)<br>
 Serpentine: Scores legal actions before moving. (Intermediate) [May lag slower computers]</p>
 <p>All other rules are as normal for Chess.</p>
+<p><~_~_~_~_></p>
 </div><button id="closeRules">Close</button></div></div>
 
 <script>
