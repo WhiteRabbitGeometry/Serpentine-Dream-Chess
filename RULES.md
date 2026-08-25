@@ -5,32 +5,40 @@ Chess Variant
 by WhiteRabbitGeometry
 (Benjamin Jason Ortlip)
 
-SETUP:
+​Serpentine Dream Chess is plays just like regular chess with only a few small twists:
+
+SETUP & PLAY:
 Take a regular chess board.
 
-The White Squares are Mirror Squares.
-The Black Squares are Serpentine Squares.
+1. White Squares are Mirror Squares. Black Squares are Serpentine Squares.
 
-RULES:
-All pieces move and play as normal under regular circumstances.
+2. When a piece lands on a Serpentine Square, it chooses the Natural Role of any other piece you control. It remains in that Role until it lands on another Serpentine Square and makes a new Serpentine Choice again, or lands on a White Square. White Squares revert a piece back to its Natural Role.
 
-The only change to normal chess rules is that Queens may not threaten each other.
+3. A player may not Castle after their first Serpentine Choice. 
 
-SERPENTINE CHOICE:
-NOTE: Pieces beginning the game on a Serpentine Square do not receive an initial Serpentine Choice. Until they move, they are their representational piece roles.
+4. Stalemate is a mutual draw.
 
-Non-King Pieces entering Serpentine Squares must choose another piece under their control. They now move, threaten, capture & act as the chosen piece, & maintain this identity until the piece enters a Mirror Square or is captured.
+5. Checkmate is a mutual loss.
 
-Upon entering a new Serpentine Square, the piece may exercise the option to make a new Serpentine Choice.
+6. Victory is achieved by occupying and maintaining control of the four center squares (aka .The Castle').
 
-VICTORY & LOSS:
-Unlike normal Chess, the object of Serpentine Dream Chess is to occupy & control the four central board squares.
+7. Pawn & Queen interaction is the most complicated change from normal Chess.  
 
-LOSS:
-Stalemate. Both players lose.
+Thematically, Pawns are future Queens, but the Queen is afraid of being usurped by the Pawns, because her Role is replaceable as a function. Serpentine Queens aren't real (Natural) Queens. A Pawn Serpentining as a Queen has claimed their Role before earning it by Rank Promotion. So:
 
-DRAW:
-Checkmate.
+7a. Natural Queens may not capture and do not threaten other Natural Queens.
+
+7b. Serpentine Queens may not capture or and do not threaten other Serpentine Queens OR Natural Queens.
+
+7c. Neither Natural Queens nor Serpentine Queens may capture or threaten a piece whose current Role is Pawn. 
+
+In short: Natural Queen>Serpentine Queen.​ 
+
+Natural Queens can capture Serpentine Queens, but not Natural Queens or a piece with the current role of Pawn.
+
+Serpentine Queens can capture neither kind of Queen nor Pawns.
+
+Pawns can capture normally unless currently acting as Queens. 
 
 VICTORY CONDITIONS:
 
