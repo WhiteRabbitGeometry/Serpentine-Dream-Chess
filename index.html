@@ -40,7 +40,6 @@ h1{margin:0 0 3px}.byline{color:#aaa}.version{font-size:11px;color:#777;margin-t
 #boardOverlay.serpChoice{font-size:clamp(28px,6vw,70px);color:#b79cff;animation:overlayFade 1.5s ease-out forwards}
 #boardOverlay.terminal{font-size:clamp(28px,6vw,72px);background:rgba(0,0,0,.12)}
 @keyframes overlayFade{0%{opacity:0;transform:scale(.9)}15%{opacity:1}72%{opacity:.9}100%{opacity:0;transform:scale(1.04)}}
-
 #timerRail{height:var(--boardSize);position:sticky;top:8px;margin:0;min-width:26px}
 #timerRail::before{content:"";position:absolute;left:9px;right:9px;top:30px;bottom:30px;border:1px solid #555;border-radius:4px;background:linear-gradient(#f4f4f4 0%,#888 50%,#161616 100%)}
 .playerAnchor{position:absolute;left:50%;transform:translateX(-50%);z-index:4;background:transparent;border:0;padding:0;line-height:1;font-size:26px;min-width:0;width:28px;height:28px;display:flex;align-items:center;justify-content:center}
@@ -48,7 +47,6 @@ h1{margin:0 0 3px}.byline{color:#aaa}.version{font-size:11px;color:#777;margin-t
 .playerAnchor.whitePlayer{color:#fff;text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000,0 2px 4px #000}
 .playerAnchor.blackPlayer{color:#000;text-shadow:-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,1px 1px 0 #fff,0 1px 3px #fff}
 #timerDot{position:absolute;left:50%;width:11px;height:11px;background:var(--blue);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 7px rgba(20,166,255,.9);top:50%;z-index:3}
-
 #rightSide{display:grid;grid-template-columns:1fr;min-width:0}
 #topControls{display:flex;gap:5px;flex-wrap:wrap;align-items:center;justify-content:center;margin:0 0 6px 22px;width:var(--boardSize)}
 #panelToggle{min-width:38px}.bonusTop{display:flex;align-items:center;gap:5px;border:1px solid #555;border-radius:5px;padding:5px 7px;background:#222;font-size:12px;white-space:nowrap}
@@ -59,7 +57,6 @@ h1{margin:0 0 3px}.byline{color:#aaa}.version{font-size:11px;color:#777;margin-t
 button,select,input{background:#333;color:#fff;border:1px solid #666;border-radius:5px;padding:7px 9px}
 button{cursor:pointer}button:hover{background:#444}
 .small{font-size:12px;color:var(--muted);line-height:1.35}
-
 #palettePicker{display:flex;gap:7px;align-items:center;justify-content:flex-start;margin:0 0 8px}
 .paletteSwatch{width:38px;height:38px;padding:0;border:2px solid #666;border-radius:5px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
 .paletteSwatch span{display:block;width:100%;height:100%}
@@ -76,21 +73,18 @@ button{cursor:pointer}button:hover{background:#444}
 .paletteSwatch.access span:nth-child(2),.paletteSwatch.access span:nth-child(3){background:#E69F00}
 body.accessibility .piece.whiteSide{color:#fff!important;text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000,0 1px 3px #000}
 body.accessibility .piece.blackSide{color:#111!important;text-shadow:-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,1px 1px 0 #fff,0 1px 3px #fff}
-
 #captured{font-size:13px}.log{background:#111;padding:7px;max-height:180px;overflow:auto;white-space:pre-wrap;font:11px/1.35 monospace}
 .aiThinking{color:var(--gold);font-size:12px}
-#seatOverlay{display:none;position:absolute;right:calc(22px + 365px);top:44px;width:min(330px,50vw);z-index:30;background:#181818;border:1px solid #666;border-radius:8px;padding:10px;box-shadow:0 4px 30px rgba(0,0,0,.65)}
+#seatOverlay{display:none;position:fixed;left:8px;top:8px;width:min(330px,82vw);z-index:30;background:#181818;border:1px solid #666;border-radius:8px;padding:10px;box-shadow:0 4px 30px rgba(0,0,0,.65)}
 #seatOverlay.open{display:block}
 .seats{display:grid;grid-template-columns:auto 1fr;gap:6px;align-items:center}
 #serpentinePanel{display:none;background:#251f30;border:1px solid var(--purple);padding:10px;border-radius:8px;margin:8px 0}
 #serpentineChoices{display:flex;gap:6px;flex-wrap:wrap}
 #serpentineChoices button{font-size:22px;min-width:58px}
-
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.84);z-index:100;align-items:center;justify-content:center;padding:18px}
 .modal.open{display:flex}.card{background:#222;border:1px solid #777;border-radius:10px;padding:18px;width:min(620px,94vw);max-height:90vh;overflow:auto;text-align:center}
 .choice{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}.choice button{font-size:26px;min-width:70px}
 .rules{font-size:13px;text-align:left;line-height:1.45}.rules h4{color:#e4cfa3;margin:12px 0 3px}.rules p{margin:3px 0 7px}
-
 @media(max-width:800px){
   #shell{--boardSize:min(86vw,720px);padding:6px}
   #topControls{margin-left:22px;width:var(--boardSize);gap:4px;justify-content:center}
@@ -98,7 +92,6 @@ body.accessibility .piece.blackSide{color:#111!important;text-shadow:-1px -1px 0
   #game{grid-template-columns:minmax(260px,1fr) 26px}
   #rightSide{grid-column:1/3;width:94vw}
   #panel{position:static;width:100%;max-height:none}
-  #seatOverlay{position:fixed;left:4vw;right:auto;top:18vh;width:92vw}
   .square{font-size:clamp(22px,10vw,56px)}
 }
 </style>
@@ -107,7 +100,7 @@ body.accessibility .piece.blackSide{color:#111!important;text-shadow:-1px -1px 0
 <header>
 <h1>Serpentine Dream Chess</h1>
 <div class="byline">WhiteRabbitGeometry · Benjamin Jason Ortlip</div>
-<div class="version">(v2.2.8 Persistent)</div>
+<div class="version">(v2.2.9 Persistent)</div>
 </header>
 
 <div id="shell">
@@ -119,7 +112,6 @@ body.accessibility .piece.blackSide{color:#111!important;text-shadow:-1px -1px 0
     <label class="bonusTop"><input id="bonus" type="checkbox" checked> Dream Mirror Bonus</label>
     <button id="panelToggle" title="Collapse/expand log and status">☰</button>
   </div>
-
   <div id="game">
     <div id="boardWrap">
       <div id="rankLabels" class="rankLabels"></div>
@@ -129,13 +121,11 @@ body.accessibility .piece.blackSide{color:#111!important;text-shadow:-1px -1px 0
         <div id="boardOverlay"></div>
       </div>
     </div>
-
     <div id="timerRail">
       <button id="topAnchor" class="playerAnchor" title="Black player">♔</button>
       <div id="timerDot"></div>
       <button id="bottomAnchor" class="playerAnchor" title="White player">♚</button>
     </div>
-
     <div id="rightSide">
       <aside id="panel">
         <div id="palettePicker" aria-label="Board color">
@@ -147,20 +137,17 @@ body.accessibility .piece.blackSide{color:#111!important;text-shadow:-1px -1px 0
         </div>
         <div id="status" class="panel status"></div>
         <div id="thinking" class="aiThinking"></div>
-
         <div id="serpentinePanel">
           <b>Serpentine Choice</b>
           <div id="serpentinePrompt" class="small"></div>
           <div id="serpentineChoices"></div>
           <div class="controls" style="margin-top:8px"><button id="cancelSerpentine">Choose Another Move</button></div>
         </div>
-
         <div class="panel"><b>Captured</b><div id="captured"></div></div>
         <div class="panel"><b>Session Move Log</b><div id="log" class="log"></div></div>
       </aside>
     </div>
   </div>
-
   <div id="seatOverlay">
     <b id="seatOverlayTitle">Seat</b>
     <div id="seatChoices" class="choice" style="margin-top:8px">
@@ -178,15 +165,17 @@ body.accessibility .piece.blackSide{color:#111!important;text-shadow:-1px -1px 0
 </div></div>
 
 <div id="rulesModal" class="modal"><div class="card" style="position:relative"><button id="rulesX" aria-label="Close rules" style="position:absolute;right:8px;top:8px;padding:4px 8px">✕</button><h2>Rules</h2><div class="rules">
-<p align="center"><~_~_~_~_></p>
-  <h4>1. Serpentine/Mirror</h4>
+<p><b>Serpentine Dream Chess plays just like regular Chess with only a few small twists:</b></p>
+
+<h4>1. Mirror &amp; Serpentine</h4>
 <p>White Squares are Mirror Squares. Black Squares are Serpentine Squares.</p>
 
 <h4>2. Serpentine Choice</h4>
-<p>When a piece lands on a Serpentine Square, it chooses the Natural Role of any other piece you control. It remains in that Role until it lands on another Serpentine Square and makes a new Serpentine Choice again, or lands on a White Square. White Squares revert a piece back to its Natural Role.</p>
+<p>When a piece lands on a Serpentine Square, it chooses the Natural Role of any other piece you control. It remains in that Role until it lands on another Serpentine Square and makes a new Serpentine Choice, or lands on a White Square. White Squares revert a piece back to its Natural Role.</p>
+<p>This applies to Kings as well as every other piece. Natural Identity does not change: a Natural King acting in another Role is still the King for purposes of check.</p>
 
 <h4>3. Castling</h4>
-<p>A player may not Castle after their first Serpentine Choice. </p>
+<p>A player may not Castle after their first Serpentine Choice.</p>
 
 <h4>4. Stalemate</h4>
 <p>Stalemate is a mutual draw.</p>
@@ -194,44 +183,35 @@ body.accessibility .piece.blackSide{color:#111!important;text-shadow:-1px -1px 0
 <h4>5. Checkmate</h4>
 <p>Checkmate is a mutual loss.</p>
 
-<h4>6. Victory</h4>
-<p>Victory is achieved by occupying and maintaining control of the four center squares (aka .The Castle').</p>
+<h4>6. Victory &amp; Convergence Check</h4>
+<p>Victory is achieved by occupying and maintaining control of the four center squares (aka “The Castle”).</p>
+<p>Completing a Convergence does not win immediately. It creates <b>CONVERGENCE CHECK</b>. The opponent receives one full turn to break the qualifying position. If the Convergence still qualifies when the checking player’s next turn begins, Victory is achieved.</p>
 
-<h4>7. Queens &amp; Pawns</h4>
-<p>Pawn & Queen interaction is the most complicated change from normal Chess.</p>  
-<p>Thematically, Pawns are future Queens, but the Queen is afraid of being usurped by the Pawns, because her Role is replaceable as a function. Serpentine Queens aren't real (Natural) Queens. A Pawn Serpentining as a Queen has claimed their Role before earning it by Rank Promotion. So:</p>
-  
-<p>7a. Natural Queens may not capture and do not threaten other Natural Queens.</p>
-
-<p>7b. Serpentine Queens may not capture or and do not threaten other Serpentine Queens OR Natural Queens.</p>
-
-<p>7c. Neither Natural Queens nor Serpentine Queens may capture or threaten a piece whose current Role is Pawn.<p> 
-
-<p>In short: Natural Queen>Serpentine Queen.​</p>
-
-<p>Natural Queens can capture Serpentine Queens, but not Natural Queens or a piece with the current role of Pawn.</p>
-
+<h4>7. Pawns &amp; Queens</h4>
+<p>Pawn &amp; Queen interaction is the most complicated change from normal Chess.</p>
+<p>Thematically, Pawns are future Queens, but the Queen is afraid of being usurped by the Pawns because her Role is replaceable as a function. Serpentine Queens aren't real (Natural) Queens. A Pawn Serpentining as a Queen has claimed the Queen's Role before earning it by Rank Promotion.</p>
+<p><b>7a.</b> Natural Queens may not capture and do not threaten other Natural Queens.</p>
+<p><b>7b.</b> Serpentine Queens may not capture and do not threaten other Serpentine Queens OR Natural Queens.</p>
+<p><b>7c.</b> Neither Natural Queens nor Serpentine Queens may capture and do not threaten a piece whose current Role is Pawn.</p>
+<p>In short: <b>Natural Queen &gt; Serpentine Queen.</b></p>
+<p>Natural Queens can capture Serpentine Queens, but not Natural Queens or a piece with the current Role of Pawn.</p>
 <p>Serpentine Queens can capture neither kind of Queen nor Pawns.</p>
-
 <p>Pawns can capture normally unless currently acting as Queens.</p>
-  
-<h4>8. Dream Mirror Bonus</h4>
-<p>If you control both opponent-color squares of The Castle at the start of your turn, you may rescue a pawn from your opponent to an open square in your starting Pawn rank. (This may be toggled off.)</p>
+
+<h4>Dream Mirror Bonus</h4>
+<p>At the start of their turn, Players who control both central squares of their opponent's color may rescue one previously captured pawn of their color by returning it to any unoccupied square on that player's starting pawn rank.</p>
 <p>When Dream Mirror Bonus is toggled off, Convergence Paradigm is active. Natural Kings do not threaten or capture one another, allowing additional King convergence. All other checks remain active.</p>
 
 <h4>Convergence Victories</h4>
-<p><b>A. Convergence</b><br>Achieve Victory with any 4 units.</p>
-<p><b>B. Royal Convergence</b><br>Achieve Victory by occupying The Castle with both your Natural King &amp; Any Queen on your color squares.</p>
+<p><b>A. Convergence</b><br>Occupy The Castle with any 4 units and maintain the qualifying state through the opponent’s reply.</p>
+<p><b>B. Royal Convergence</b><br>Occupy The Castle with both your Natural King &amp; Any Queen on your color squares and maintain the qualifying state through the opponent’s reply.</p>
 <p><b>C. ?????</b><br>Additional Convergence configurations may be discoverable.</p>
 
-<p align="center"><~_~_~_~_></p>
-  
 <h4>Computer Difficulty</h4>
 <p>Random: Selects any legal action. (Beginner)<br>
 Dream: Favors session-novel states. None can alter legality. (Novice)<br>
 Serpentine: Scores legal actions before moving. (Intermediate) [May lag slower computers]</p>
 <p>All other rules are as normal for Chess.</p>
-<p align="center"><~_~_~_~_></p>
 </div><button id="closeRules">Close</button></div></div>
 
 <script>
@@ -277,7 +257,6 @@ function at(r,c,g=state){return g.pieces.find(p=>p.r===r&&p.c===c)||null}
 function makePiece(color,naturalIdentity,r,c,id=null){
   return {id:id||`${color[0]}:${naturalIdentity}:${sq(r,c)}`,color,naturalIdentity,presentRole:naturalIdentity,r,c,moved:false,serpentine:false,rankPromoted:false};
 }
-
 function initialState(){
   const p=[],back=["rook","knight","bishop","queen","king","bishop","knight","rook"];
   for(let c=0;c<8;c++){
@@ -290,6 +269,7 @@ function initialState(){
     turn:"white",pieces:p,captured:{white:[],black:[]},enPassant:null,bonus:true,convergenceParadigm:false,
     result:null,resultType:null,log:[],ply:0,castlingAvailable:{white:true,black:true},
     hiddenCastle:{active:false,formedPly:null,witness:[]},
+    convergenceCheck:{white:null,black:null},
     affect:{white:"PERSIST",black:"PERSIST"},affectToken:0
   };
 }
@@ -303,26 +283,21 @@ function queenCaptureAllowed(attacker,target){
   if(isPresentPawn(target))return false;
   if(isNaturalQueen(attacker)&&isNaturalQueen(target))return false;
   if(isSerpentineQueen(attacker)&&(isNaturalQueen(target)||isSerpentineQueen(target)))return false;
-  return true; // Natural Queen -> Serpentine Queen is legal.
+  return true;
 }
-
 function canCapture(attacker,target,g=state){
   if(!target||target.color===attacker.color)return false;
-  if(target.naturalIdentity==="king")return false; // kings are never captured
+  if(target.naturalIdentity==="king")return false;
   return queenCaptureAllowed(attacker,target);
 }
-
 function attackCanTarget(attacker,target,g=state){
   if(!target||target.color===attacker.color)return false;
-  // Only Natural Kings are check targets. A piece masquerading as King is ordinary.
   if(target.naturalIdentity==="king"){
-    // Under Convergence Paradigm Natural Kings are mutually non-hostile only to each other.
     if(g.convergenceParadigm&&attacker.naturalIdentity==="king")return false;
     return true;
   }
   return canCapture(attacker,target,g);
 }
-
 function attacksFrom(p,g=state){
   const out=[],role=p.presentRole;
   function add(r,c){
@@ -331,7 +306,7 @@ function attacksFrom(p,g=state){
     if(q){
       if(q.color===p.color)return true;
       if(attackCanTarget(p,q,g))out.push([r,c]);
-      return true; // immune pieces still block rays
+      return true;
     }
     out.push([r,c]);return false;
   }
@@ -376,7 +351,6 @@ function pseudo(p,g=state){
     out.push({r,c,special,capture:q?q.id:null});
     return !!q;
   }
-
   if(role==="pawn"){
     const d=p.color==="white"?-1:1,start=p.color==="white"?6:1;
     if(inside(p.r+d,p.c)&&!at(p.r+d,p.c,g)){
@@ -393,8 +367,6 @@ function pseudo(p,g=state){
     for(const [dr,dc] of[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]])add(p.r+dr,p.c+dc);
   }else if(role==="king"){
     for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++)if(dr||dc)add(p.r+dr,p.c+dc);
-
-    // Castling belongs only to the Natural King and only before that player's first Serpentine Choice.
     if(p.naturalIdentity==="king"&&!p.serpentine&&g.castlingAvailable[p.color]&&!p.moved&&!inCheck(p.color,g)){
       const row=p.color==="white"?7:0;
       if(p.r===row&&p.c===4){
@@ -430,20 +402,15 @@ function simulate(g,pid,m,role=null){
     const r=at(fr,0,n);r.c=3;r.moved=true;
     if(terrain(r.r,r.c)==="mirror"){r.presentRole=r.naturalIdentity;r.serpentine=false}
   }
-
   p.r=m.r;p.c=m.c;p.moved=true;
-
   if(terrain(p.r,p.c)==="mirror"){
     p.presentRole=p.naturalIdentity;p.serpentine=false;
   }else if(role!==null){
     p.presentRole=role;p.serpentine=true;
     n.castlingAvailable[p.color]=false;
   }
-
   n.enPassant=null;
   if(p.naturalIdentity==="pawn"&&p.presentRole==="pawn"&&m.special==="double")n.enPassant={r:(fr+p.r)/2,c:fc,pawnId:p.id};
-
-  // Game-specific rank promotion is automatic and always to Natural Queen.
   if(p.naturalIdentity==="pawn"&&(p.r===0||p.r===7)){
     p.naturalIdentity="queen";p.presentRole="queen";p.serpentine=false;p.rankPromoted=true;
   }
@@ -455,13 +422,11 @@ function legalActionsForPiece(p,g=state){
   for(const m of pseudo(p,g)){
     let roles;
     if(terrain(m.r,m.c)==="serpentine"){
-      roles=rolesFor(p,g); // fresh choice every Serpentine entry, including Black -> Black
+      roles=rolesFor(p,g);
       if(!roles.length)continue;
     }else roles=[null];
-
     for(const role of roles){
       const n=simulate(g,p.id,m,role);
-      // Legality always checks the Natural King, even if that King currently wears another role.
       if(!inCheck(p.color,n))out.push({pieceId:p.id,from:[p.r,p.c],move:m,role});
     }
   }
@@ -470,28 +435,17 @@ function legalActionsForPiece(p,g=state){
 function allActions(color,g=state){return g.pieces.filter(p=>p.color===color).flatMap(p=>legalActionsForPiece(p,g))}
 
 function centerFor(color){return color==="white"?["d5","e4"]:["d4","e5"]}
-function convergence(color,g=state){
-  return [...CENTER].every(s=>{const[r,c]=rc(s),p=at(r,c,g);return p&&p.color===color});
-}
+function convergence(color,g=state){return [...CENTER].every(s=>{const[r,c]=rc(s),p=at(r,c,g);return p&&p.color===color})}
 function royalConvergence(color,g=state){
   const k=naturalKing(color,g);
   const queens=g.pieces.filter(p=>p.color===color&&p.naturalIdentity==="queen");
   if(!k||!queens.length)return false;
   const set=new Set(centerFor(color));
   if(!set.has(sq(k.r,k.c)))return false;
-
   if(color==="white"){
-    // White's Castle-color squares are Mirror: Natural King + Natural Queen appear naturally.
-    return k.presentRole==="king"&&queens.some(q=>
-      set.has(sq(q.r,q.c))&&sq(q.r,q.c)!==sq(k.r,k.c)&&q.presentRole==="queen"
-    );
+    return k.presentRole==="king"&&queens.some(q=>set.has(sq(q.r,q.c))&&sq(q.r,q.c)!==sq(k.r,k.c)&&q.presentRole==="queen");
   }
-
-  // Black's Castle-color squares are Serpentine: the Natural King and Natural Queen
-  // must serpentiningly exchange roles with each other.
-  return k.presentRole==="queen"&&queens.some(q=>
-    set.has(sq(q.r,q.c))&&sq(q.r,q.c)!==sq(k.r,k.c)&&q.presentRole==="king"
-  );
+  return k.presentRole==="queen"&&queens.some(q=>set.has(sq(q.r,q.c))&&sq(q.r,q.c)!==sq(k.r,k.c)&&q.presentRole==="king");
 }
 function twoKingConvergence(g=state){
   if(!g.convergenceParadigm)return null;
@@ -500,7 +454,6 @@ function twoKingConvergence(g=state){
   const sameParity=((w.r+w.c)&1)===((b.r+b.c)&1);
   return {type:sameParity?"king-same":"king-opposite",text:"COOPERATIVE VICTORY — KING CONVERGENCE"};
 }
-
 function hiddenCastleComplete(g){
   const whiteSquares=["d5","e4"],blackSquares=["d4","e5"];
   const ownsRook=(s,color)=>{const[r,c]=rc(s),p=at(r,c,g);return !!p&&p.color===color&&p.presentRole==="rook"};
@@ -512,15 +465,52 @@ function updateHiddenCastle(before,after,mover){
   after.hiddenCastle={active:true,formedPly:after.ply,witness:["white","black"]};
   return {type:"castle",text:"COOPERATIVE VICTORY — CASTLE CONVERGENCE"};
 }
+function convergenceCondition(type,color,g=state){
+  if(type==="royal")return royalConvergence(color,g);
+  if(type==="convergence")return convergence(color,g);
+  return false;
+}
+
+function armConvergenceCheck(g,color){
+  if(!g.convergenceCheck)g.convergenceCheck={white:null,black:null};
+
+  let type=null;
+  if(royalConvergence(color,g))type="royal";
+  else if(convergence(color,g))type="convergence";
+
+  if(!type){
+    g.convergenceCheck[color]=null;
+    return null;
+  }
+
+  const existing=g.convergenceCheck[color];
+  if(existing&&existing.type===type)return null;
+
+  g.convergenceCheck[color]={type,armedPly:g.ply};
+  const label=type==="royal"?"ROYAL CONVERGENCE CHECK":"CONVERGENCE CHECK";
+  g.log.push(`${color.toUpperCase()} — ${label}`);
+  return {type,label};
+}
+
+function resolveConvergenceCheck(g,color){
+  if(!g.convergenceCheck)g.convergenceCheck={white:null,black:null};
+  const check=g.convergenceCheck[color];
+  if(!check)return null;
+
+  if(!convergenceCondition(check.type,color,g)){
+    g.convergenceCheck[color]=null;
+    return null;
+  }
+
+  return check.type==="royal"
+    ? {type:"royal",text:`${color.toUpperCase()} WINS — ROYAL CONVERGENCE`}
+    : {type:"convergence",text:`${color.toUpperCase()} WINS — CONVERGENCE`};
+}
 
 function terminalAfter(g,mover){
   const kc=twoKingConvergence(g);if(kc)return kc;
-  if(royalConvergence(mover,g))return {type:"royal",text:`${mover.toUpperCase()} WINS — ROYAL CONVERGENCE`};
-  if(convergence(mover,g))return {type:"convergence",text:`${mover.toUpperCase()} WINS — CONVERGENCE`};
   const opp=enemy(mover),a=allActions(opp,g);
-  if(!a.length)return inCheck(opp,g)
-    ?{type:"mate",text:"CHECKMATE — BOTH PLAYERS LOSE"}
-    :{type:"stalemate",text:"STALEMATE — DRAW"};
+  if(!a.length)return inCheck(opp,g)?{type:"mate",text:"CHECKMATE — BOTH PLAYERS LOSE"}:{type:"stalemate",text:"STALEMATE — DRAW"};
   return null;
 }
 
@@ -530,8 +520,6 @@ function distanceToCastle(p){
   return best;
 }
 function persistencePotential(color,g){
-  // Compact directional measure: Castle presence + proximity + legal access.
-  // It is telemetry/UI only; it never alters legality or computer policy.
   let score=0;
   for(const p of g.pieces.filter(x=>x.color===color)){
     if(CENTER.has(sq(p.r,p.c)))score+=4;
@@ -548,10 +536,7 @@ function classifyAffect(before,after,color){
   return "PERSIST";
 }
 function updateAffects(before,after){
-  after.affect={
-    white:classifyAffect(before,after,"white"),
-    black:classifyAffect(before,after,"black")
-  };
+  after.affect={white:classifyAffect(before,after,"white"),black:classifyAffect(before,after,"black")};
   after.affectToken=(before.affectToken||0)+1;
 }
 
@@ -572,7 +557,6 @@ function applyRescue(color,r,c){
   state.log.push(`${color.toUpperCase()} rescues pawn to ${sq(r,c)}`);
   rescuePhase=false;$("#rescueModal").classList.remove("open");render();maybeComputerTurn();
 }
-
 function notation(action,before,after){
   const mark=action.move.capture?"x":"-",from=sq(...action.from),to=sq(action.move.r,action.move.c);
   let s=`${before.color[0].toUpperCase()} ${SHORT[before.naturalIdentity]} ${from}${mark}${to}`;
@@ -580,7 +564,6 @@ function notation(action,before,after){
   else if(after.presentRole!==after.naturalIdentity)s+=`(${SHORT[after.presentRole]})`;
   return s;
 }
-
 async function applyAction(action,{computer=false}={}){
   if(state.result)return;
   const p=state.pieces.find(x=>x.id===action.pieceId);if(!p)return;
@@ -590,6 +573,8 @@ async function applyAction(action,{computer=false}={}){
   n.turn=enemy(mover);n.ply=(state.ply||0)+1;
   updateAffects(beforeState,n);
 
+  const armed=armConvergenceCheck(n,mover);
+
   let term=updateHiddenCastle(beforeState,n,mover);
   if(!term)term=terminalAfter(n,mover);
   if(term){
@@ -597,8 +582,14 @@ async function applyAction(action,{computer=false}={}){
     n.resultType=term.type;
     n.log.push(`${term.text} · TOTAL MOVES: ${n.ply}`);
   }
+
   state=n;selected=null;legalTargets=[];pendingChoice=null;
   render();
+
+  if(armed&&!state.result){
+    showBoardMessage(armed.label,false);
+  }
+
   if(!state.result)await startTurn();
 }
 
@@ -611,7 +602,9 @@ function canonicalHash(g){
 }
 function scoreAction(a,g,color){
   const n=simulate(g,a.pieceId,a.move,a.role),term=terminalAfter(n,color);
-  if(term?.type==="royal"||term?.type==="convergence"||term?.type?.startsWith("king"))return 100000;
+  if(term?.type?.startsWith("king"))return 100000;
+  if(royalConvergence(color,n))return 6000;
+  if(convergence(color,n))return 5000;
   let s=0;
   if(a.move.capture){const q=g.pieces.find(x=>x.id===a.move.capture);s+=(VALUE[q?.naturalIdentity]||1)*20}
   s+=(material(n,color)-material(n,enemy(color)))*2.2;
@@ -692,7 +685,6 @@ function buildLabels(){
   rs.forEach(x=>{const d=document.createElement("div");d.textContent=x;ranks.appendChild(d)});
   fs.forEach(x=>{const d=document.createElement("div");d.textContent=x;files.appendChild(d)});
 }
-
 function renderAffectOverlay(color,text){
   const k=naturalKing(color,state);if(!k)return;
   const board=$("#board"),rows=flipped?[7,6,5,4,3,2,1,0]:[0,1,2,3,4,5,6,7],cols=flipped?[7,6,5,4,3,2,1,0]:[0,1,2,3,4,5,6,7];
@@ -701,7 +693,6 @@ function renderAffectOverlay(color,text){
   el.style.left=`${(vc+.5)*12.5}%`;el.style.top=`${(vr+.45)*12.5}%`;
   board.appendChild(el);setTimeout(()=>el.remove(),1750);
 }
-
 let lastAffectToken=-1;
 function showBoardMessage(text,persistent=false){
   const o=$("#boardOverlay");o.className=persistent?"terminal":"transient";o.textContent=text;
@@ -719,7 +710,6 @@ function render(){
   const rows=flipped?[7,6,5,4,3,2,1,0]:[0,1,2,3,4,5,6,7],cols=flipped?[7,6,5,4,3,2,1,0]:[0,1,2,3,4,5,6,7];
   const movableIds=new Set();
   if(!state.result&&seat(state.turn)==="human")for(const p of state.pieces.filter(x=>x.color===state.turn))if(legalActionsForPiece(p,state).length)movableIds.add(p.id);
-
   for(const r of rows)for(const c of cols){
     const d=document.createElement("div"),p=at(r,c);
     d.className=`square ${terrain(r,c)} ${CENTER.has(sq(r,c))?"center":""}`;
@@ -728,7 +718,6 @@ function render(){
     const m=legalTargets.find(x=>x.r===r&&x.c===c);if(m)d.classList.add(m.capture?"capture":"legal");
     if(p){
       const s=document.createElement("span");s.className=`piece ${p.color==="white"?"whiteSide":"blackSide"}`;
-      // FACE = PRESENT ROLE. Corner badge = NATURAL IDENTITY.
       s.textContent=GLYPHS[p.color][p.presentRole];d.appendChild(s);
       if(p.presentRole!==p.naturalIdentity){
         const b=document.createElement("span");b.className="naturalBadge";b.textContent=SHORT[p.naturalIdentity];d.appendChild(b);
@@ -736,29 +725,36 @@ function render(){
     }
     d.onclick=()=>clickSquare(r,c);board.appendChild(d);
   }
-
   $("#status").innerHTML=state.result?state.result:`${state.turn.toUpperCase()} TO MOVE · ${seat(state.turn).toUpperCase()}${inCheck(state.turn)?" · CHECK":""}`;
   $("#captured").textContent=`White lost: ${state.captured.white.map(x=>SHORT[x.naturalIdentity]).join(" ")||"—"} | Black lost: ${state.captured.black.map(x=>SHORT[x.naturalIdentity]).join(" ")||"—"}`;
   $("#log").textContent=state.log.join("\n");$("#log").scrollTop=$("#log").scrollHeight;
   $("#bonus").checked=state.bonus;
-
   if(state.result)showBoardMessage(state.result,true);
   else if($("#boardOverlay").classList.contains("terminal")){$("#boardOverlay").textContent="";$("#boardOverlay").className=""}
-
   if(state.affectToken!==lastAffectToken){
     lastAffectToken=state.affectToken;
     requestAnimationFrame(()=>{renderAffectOverlay("white",state.affect.white);renderAffectOverlay("black",state.affect.black)});
   }
 }
 function seatLabel(v){return v==="human"?"Human":`Computer · ${v[0].toUpperCase()+v.slice(1)}`}
+function sessionControllerLine(){return `SESSION — White: ${seatLabel(seatState.white)} · Black: ${seatLabel(seatState.black)}`}
 
 async function startTurn(){
   rescuePhase=false;if(state.result)return;
+
+  const held=resolveConvergenceCheck(state,state.turn);
+  if(held){
+    state.result=`${held.text} · ${state.ply} MOVES`;
+    state.resultType=held.type;
+    state.log.push(`${held.text} · TOTAL MOVES: ${state.ply}`);
+    render();
+    return;
+  }
+
   const marker=clone(state);
   const last=turnHistory[turnHistory.length-1];
   if(!last||JSON.stringify(last)!==JSON.stringify(marker))turnHistory.push(marker);
   timerStart=Date.now();
-
   if(canRescue(state.turn,state)){
     if(seat(state.turn)==="human"){
       rescuePhase=true;const box=$("#rescueChoices");box.innerHTML="";
@@ -779,10 +775,10 @@ async function maybeComputerTurn(){
   if(a)await applyAction(a,{computer:true});aiBusy=false;
   if(!state.result)setTimeout(()=>maybeComputerTurn(),80);
 }
-
 function newGame(){
   const bonus=$("#bonus").checked;
   state=initialState();state.bonus=bonus;state.convergenceParadigm=!bonus;
+  state.log.push(sessionControllerLine());
   turnHistory=[];selected=null;legalTargets=[];pendingChoice=null;rescuePhase=false;aiBusy=false;dreamVisits.clear();
   rngState=((Date.now()>>>0)^0x5eed1234)>>>0;lastAffectToken=-1;
   $("#serpentinePanel").style.display="none";$("#boardOverlay").textContent="";$("#boardOverlay").className="";
@@ -803,23 +799,58 @@ function undo(){
 
 function visualTopColor(){return flipped?"white":"black"}
 function visualBottomColor(){return flipped?"black":"white"}
+function positionSeatOverlay(color){
+  const overlay=$("#seatOverlay");
+  const topColor=visualTopColor();
+  const anchor=color===topColor?$("#topAnchor"):$("#bottomAnchor");
+  const rect=anchor.getBoundingClientRect();
+
+  overlay.style.visibility="hidden";
+  overlay.classList.add("open");
+
+  requestAnimationFrame(()=>{
+    const w=overlay.offsetWidth||330;
+    const h=overlay.offsetHeight||220;
+
+    // Prefer immediately left of the player icon.
+    let left=rect.left-w-12;
+    if(left<8)left=8;
+
+    // The top player's menu grows down from the icon.
+    // The bottom player's menu grows up from the icon.
+    let top=color===topColor ? rect.top : rect.bottom-h;
+
+    top=Math.max(8,Math.min(top,window.innerHeight-h-8));
+    overlay.style.left=`${left}px`;
+    overlay.style.top=`${top}px`;
+    overlay.style.visibility="visible";
+  });
+}
+
 function editSeat(color){
   if($("#seatOverlay").classList.contains("open")&&currentSeatEdit===color){
-    $("#seatOverlay").classList.remove("open");currentSeatEdit=null;return;
+    $("#seatOverlay").classList.remove("open");
+    $("#seatOverlay").style.visibility="";
+    currentSeatEdit=null;
+    return;
   }
   currentSeatEdit=color;
   $("#seatOverlayTitle").textContent=`${color[0].toUpperCase()+color.slice(1)} Seat`;
-  $("#seatOverlay").classList.add("open");
+  positionSeatOverlay(color);
 }
 $("#topAnchor").onclick=()=>editSeat(visualTopColor());
 $("#bottomAnchor").onclick=()=>editSeat(visualBottomColor());
 $("#seatChoices").onclick=e=>{
   const b=e.target.closest("button[data-seat]");if(!b||!currentSeatEdit)return;
-  seatState[currentSeatEdit]=b.dataset.seat;
-  $("#seatOverlay").classList.remove("open");currentSeatEdit=null;
+  const color=currentSeatEdit,oldSeat=seatState[color],newSeat=b.dataset.seat;
+  seatState[color]=newSeat;
+  if(state&&oldSeat!==newSeat){
+    const label=color[0].toUpperCase()+color.slice(1);
+    state.log.push(`PLY ${state.ply} — ${label}: ${seatLabel(oldSeat)} → ${seatLabel(newSeat)}`);
+  }
+  $("#seatOverlay").classList.remove("open");$("#seatOverlay").style.visibility="";currentSeatEdit=null;
   render();maybeComputerTurn();
 };
-
 
 $("#palettePicker").onclick=e=>{
   const b=e.target.closest(".paletteSwatch");
@@ -840,7 +871,11 @@ function syncRailAnchors(){
 }
 $("#new").onclick=newGame;$("#undo").onclick=undo;$("#flip").onclick=()=>{
   flipped=!flipped;syncRailAnchors();render();
+  if(currentSeatEdit&&$("#seatOverlay").classList.contains("open"))positionSeatOverlay(currentSeatEdit);
 };
+window.addEventListener("resize",()=>{
+  if(currentSeatEdit&&$("#seatOverlay").classList.contains("open"))positionSeatOverlay(currentSeatEdit);
+});
 $("#bonus").onchange=()=>{
   state.bonus=$("#bonus").checked;state.convergenceParadigm=!state.bonus;
   render();
@@ -853,7 +888,6 @@ const TIMER_TRAVEL_SECONDS=30;
 function animateTimer(){
   const elapsed=(Date.now()-timerStart)/1000;
   const progress=Math.min(1,elapsed/TIMER_TRAVEL_SECONDS);
-  // Travel only through the gradient between the player icons, then stay.
   const rail=$("#timerRail"),h=rail.clientHeight||1;
   const topEdge=30,bottomEdge=Math.max(30,h-30);
   const visualWhiteAtTop=flipped;
